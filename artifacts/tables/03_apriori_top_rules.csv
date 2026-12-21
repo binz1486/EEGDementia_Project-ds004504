@@ -1,0 +1,11 @@
+rule,target,support,confidence,lift
+frontal_theta=High AND temporal_theta_alpha=High,group=AD,0.10106382978723404,0.6593951412989588,1.579763345984762
+fp_alpha_diff=High AND frontal_theta_alpha=High,group=AD,0.10243161094224924,0.654368932038835,1.567721672243049
+frontal_theta=High AND occipital_theta_alpha=High,group=AD,0.09559270516717325,0.6541861674466979,1.567283809138639
+fp_alpha_diff=High AND temporal_theta_alpha=High,group=AD,0.13624620060790274,0.6456607850198055,1.5468588987548955
+occipital_theta=High AND occipital_theta_alpha=High,group=AD,0.09551671732522796,0.6400203665987779,1.5333457171745708
+fp_alpha_diff=Low AND frontal_theta_alpha=Low,group=CN,0.13844984802431612,0.7013086989992302,2.03510969764716
+occipital_delta=Low AND occipital_theta_alpha=Low,group=CN,0.14627659574468085,0.6818986893375841,1.978784289235415
+fp_alpha_diff=Low AND frontal_alpha=High,group=CN,0.12484802431610942,0.6792062835882595,1.97097126615689
+frontal_alpha=High AND occipital_theta_alpha=Low,group=CN,0.12864741641337385,0.6745019920318724,1.9573200033383553
+fp_alpha_diff=Low AND occipital_theta_alpha=Low,group=CN,0.18943768996960486,0.6705217859064012,1.9457699454307034
