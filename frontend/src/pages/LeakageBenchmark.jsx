@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+﻿import { useEffect, useMemo, useState } from 'react'
 import {
   Bar,
   BarChart,
@@ -17,6 +17,13 @@ const MODES = [
   { id: 'strict', label: 'Strict Subject CV' },
   { id: 'compare', label: 'Compare Gap' },
 ]
+
+function fmtNum(value, digits = 3) {
+  const num = Number(value)
+  return value !== null && value !== undefined && Number.isFinite(num)
+    ? num.toFixed(digits)
+    : '—'
+}
 
 export default function LeakageBenchmark() {
   const [rows, setRows] = useState([])
@@ -43,13 +50,25 @@ export default function LeakageBenchmark() {
     }
   }, [])
 
+  const chartData = useMemo(
+    () =>
+      rows.map((r) => ({
+        ...r,
+        Leaky_Epoch_MacroF1: Number(r.Leaky_Epoch_MacroF1 ?? 0),
+        Strict_Epoch_MacroF1: Number(r.Strict_Epoch_MacroF1 ?? 0),
+        Strict_Subj_MacroF1: Number(r.Strict_Subj_MacroF1 ?? 0),
+        Leakage_Gap_F1_pp: Number(r.Leakage_Gap_F1_pp ?? 0),
+      })),
+    [rows],
+  )
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Leakage &amp; Zero-Peek Benchmark</h1>
           <p className="mt-1 text-sm text-slate-600">
-            Compare epoch-level random splitting (leaky) against strict unseen-subject cross-validation.
+            Compare epoch-level random splitting (leaky) against strict unseen-subject cross-validation (NB04).
           </p>
         </div>
 
@@ -71,27 +90,91 @@ export default function LeakageBenchmark() {
       {loading && <LoadingState />}
       {!loading && error && <ErrorBanner message={error} />}
 
-      {!loading && !error && rows.length > 0 && (
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="text-sm font-semibold text-slate-900">3-Class Macro-F1 Comparison (NB04)</h2>
-          <div className="mt-4 h-80 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={rows} margin={{ top: 10, right: 20, left: 0, bottom: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis dataKey={Object.keys(rows[0])[0]} tick={{ fontSize: 11 }} />
-                <YAxis domain={[0, 1]} tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <Legend />
-                {(mode === 'leaky' || mode === 'compare') && (
-                  <Bar dataKey="leaky_epoch_f1" name="Leaky Epoch F1" fill="#dc2626" radius={[4, 4, 0, 0]} />
-                )}
-                {(mode === 'strict' || mode === 'compare') && (
-                  <Bar dataKey="strict_epoch_f1" name="Strict Epoch F1" fill="#0d9488" radius={[4, 4, 0, 0]} />
-                )}
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
+      {!loading && !error && chartData.length > 0 && (
+        <>
+          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 className="text-sm font-semibold text-slate-900">3-Class Macro-F1 Comparison (NB04)</h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Fetched live from FastAPI <code>/api/v1/tables/leakage_audit_3class</code>.
+            </p>
+            <div className="mt-4 h-80 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={chartData} margin={{ top: 10, right: 20, left: 0, bottom: 20 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="Model" tick={{ fontSize: 11 }} />
+                  <YAxis domain={[0, 1]} tick={{ fontSize: 11 }} tickFormatter={(v) => v.toFixed(1)} />
+                  <Tooltip formatter={(val) => fmtNum(val, 3)} />
+                  <Legend />
+                  {(mode === 'leaky' || mode === 'compare') && (
+                    <Bar
+                      dataKey="Leaky_Epoch_MacroF1"
+                      name="Leaky Epoch F1"
+                      fill="#dc2626"
+                      radius={[4, 4, 0, 0]}
+                      isAnimationActive={false}
+                    />
+                  )}
+                  {(mode === 'strict' || mode === 'compare') && (
+                    <>
+                      <Bar
+                        dataKey="Strict_Epoch_MacroF1"
+                        name="Strict Epoch F1"
+                        fill="#d97706"
+                        radius={[4, 4, 0, 0]}
+                        isAnimationActive={false}
+                      />
+                      <Bar
+                        dataKey="Strict_Subj_MacroF1"
+                        name="Strict Subject F1"
+                        fill="#0d9488"
+                        radius={[4, 4, 0, 0]}
+                        isAnimationActive={false}
+                      />
+                    </>
+                  )}
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </section>
+
+          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 className="text-base font-semibold text-slate-900">Detailed Leakage Audit Metrics</h2>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-slate-200 bg-slate-50 uppercase text-slate-500">
+                  <tr>
+                    <th className="px-3 py-2 font-semibold">Model</th>
+                    <th className="px-3 py-2 text-right font-semibold text-ad">Leaky Ep F1</th>
+                    <th className="px-3 py-2 text-right font-semibold text-ftd">Strict Ep F1</th>
+                    <th className="px-3 py-2 text-right font-semibold">Gap (+pp)</th>
+                    <th className="px-3 py-2 text-right font-semibold">Subj Acc</th>
+                    <th className="px-3 py-2 text-right font-semibold">Subj BalAcc</th>
+                    <th className="px-3 py-2 text-right font-semibold text-cn">Subj F1 ± Std</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {rows.map((row, idx) => (
+                    <tr key={row.Model || idx} className="hover:bg-slate-50">
+                      <td className="px-3 py-2.5 font-medium text-slate-900 whitespace-nowrap">{row.Model}</td>
+                      <td className="px-3 py-2.5 text-right text-ad font-medium">{fmtNum(row.Leaky_Epoch_MacroF1)}</td>
+                      <td className="px-3 py-2.5 text-right text-ftd font-medium">{fmtNum(row.Strict_Epoch_MacroF1)}</td>
+                      <td className="px-3 py-2.5 text-right font-semibold">
+                        {row.Leakage_Gap_F1_pp !== null && row.Leakage_Gap_F1_pp !== undefined
+                          ? `+${fmtNum(row.Leakage_Gap_F1_pp, 1)}`
+                          : '—'}
+                      </td>
+                      <td className="px-3 py-2.5 text-right">{fmtNum(row.Strict_Subj_Acc)}</td>
+                      <td className="px-3 py-2.5 text-right">{fmtNum(row.Strict_Subj_BalAcc)}</td>
+                      <td className="px-3 py-2.5 text-right text-cn font-semibold">
+                        {fmtNum(row.Strict_Subj_MacroF1)} ± {fmtNum(row.Strict_Subj_MacroF1_std)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </>
       )}
     </div>
   )
