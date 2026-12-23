@@ -1,7 +1,7 @@
-# EEGDementia_Project-ds004504
+# EEG-Dementia_Project-ds004504
 
 
-# EEG Dementia Research Pipeline & Interactive Dashboard (OpenNeuro ds004504)
+# EEG-Dementia Research Pipeline & Interactive Dashboard (OpenNeuro ds004504)
 
 > **Research & Educational Prototype — Not for Clinical Diagnosis.**
 > All predictions, scores, and 3D anatomical overlays are intended strictly for reproducible research, education, and methodological demonstration.
