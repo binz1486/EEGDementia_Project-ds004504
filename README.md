@@ -93,16 +93,18 @@ We integrate three paradigms: (1) **unsupervised and symbolic data mining** (Kru
 
 ## 🧪 Experimental Pipeline
 
-```mermaid
-graph LR
-    A["NB01 - Audit and Clean"] --> B["NB02 - EDA and Topomaps"]
-    A --> E["NB05 - 1D CNN Zero-Peek"]
-    B --> C["NB03 - Clustering and Apriori"]
-    B --> D["NB04 - Classical ML Audit"]
-    D --> F["NB06 - Explain and PubMed"]
-    E --> F
-    C --> G["FastAPI and React Dashboard"]
-    F --> G
+```text
+🧹 NB01 · Audit & Clean — 13,160 clean 5s epochs, 19 ch @ 128 Hz
+ ├── 📊 NB02 · EDA & Topomaps — PSD, Kruskal-Wallis, PCA / t-SNE
+ │    ├── 🧩 NB03 · Data Mining — K-Means, Ward, Apriori Rules
+ │    └── ⚖️ NB04 · Classical ML Audit — 47 features, Leaky vs. Strict CV
+ └── 🧠 NB05 · PyTorch 1D CNN — Raw [19, 640] epochs, Zero-Peek (Ep 12)
+       │
+       ▼  (NB04 + NB05)
+     🔎 NB06 · Explain & Ground — Perm. Imp., Saliency, 199 PubMed Abstracts
+       │
+       ▼  (NB03 + NB06)
+     🖥️ FastAPI + React + Three.js Dashboard
 ```
 
 ---
@@ -223,28 +225,25 @@ $$\Delta_{\text{leak}} = \left(\text{Macro-F1}_{\text{leaky}} - \text{Macro-F1}_
 
 ## 🏗️ System Architecture
 
-```mermaid
-graph TD
-    subgraph Frontend
-        UI["React, Vite, Tailwind CSS, Three.js"]
-    end
-
-    subgraph Backend
-        API["FastAPI API and Security Layer"]
-        CHK["SHA-256 Integrity Check"]
-    end
-
-    subgraph Artifacts
-        MOD["Models - joblib and JSON"]
-        DATA["Data - CSV and JSON"]
-        OUT["14 Tables and 13 Figures"]
-    end
-
-    UI --> API
-    API --> MOD
-    API --> DATA
-    API --> OUT
-    CHK --> MOD
+```text
+🖥️ Frontend · React + Vite + Tailwind CSS v4 + Three.js (port 5173)
+ ├── 🧭 Overview & 3D Cortical Brain Explorer (19 EEG channels)
+ ├── 🔍 Data Explorer & Symbolic Rules (cohort search, Apriori)
+ ├── 📈 Leakage Benchmark & Explainability (Recharts, PNG figures)
+ └── 🧪 Live Patient Sandbox (47 features, live SVM + saved CNN/Blend)
+      │
+     ▲▼  JSON / PNG over HTTP
+⚙️ Backend · FastAPI, Python 3.11 (port 8000)
+ ├── 🛡️ Security — CORS, headers, slowapi (30/min), Pydantic bounds
+ ├── 🔐 Integrity — SHA-256 startup checksum gate + allow-lists
+ └── 🔌 Routes — /api/v1/{health, summary, subjects, tables, figures, predict}
+      │
+      ▼  Verified read-only access
+📦 Artifacts (artifacts/)
+ ├── 🤖 models/  — best_classical_3class.joblib, feature_cols.json, checksums.json
+ ├── 📄 data/    — dashboard_summary.json, features_person_region.csv
+ ├── 📈 tables/  — 14 curated CSV tables (NB03–NB06)
+ └── 🖼️ figures/ — 13 curated PNG figures (NB02–NB06)
 ```
 
 ### Interactive Dashboard Routes
