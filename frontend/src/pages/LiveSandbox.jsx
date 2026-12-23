@@ -104,8 +104,7 @@ export default function LiveSandbox() {
       <div>
         <h1 className="text-2xl font-bold text-slate-900">Live Patient Sandbox</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Load a real cohort subject, adjust key spectral biomarkers, and run the verified SVM (RBF) pipeline live via{' '}
-          <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">POST /api/v1/predict</code>.
+          Load a real cohort subject, adjust key spectral biomarkers, and run the verified SVM (RBF) pipeline live
         </p>
       </div>
 
