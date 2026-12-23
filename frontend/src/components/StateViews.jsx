@@ -5,6 +5,12 @@ export function LoadingState({ label = 'Loading research data...' }) {
     <div className="flex items-center justify-center gap-3 rounded-xl border border-line bg-surface p-10 text-slate-600">
       <Loader2 className="h-5 w-5 animate-spin text-teal-600" />
       <span className="text-sm font-medium">{label}</span>
+      <div className="text-center">
+  <span className="block text-sm font-medium">{label}</span>
+  <span className="mt-1 block text-xs text-slate-500">
+    Free-tier API: the first request after idle may take 30–60 seconds to wake up.
+  </span>
+</div>
     </div>
   )
 }
