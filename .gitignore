@@ -1,0 +1,21 @@
+
+# --- Dashboard & Environment Rules ---
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+data/raw/
+*.set
+*.fdt
+*.edf
+*.npz
+.DS_Store
+Thumbs.db

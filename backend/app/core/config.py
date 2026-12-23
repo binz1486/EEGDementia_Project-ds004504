@@ -1,0 +1,27 @@
+from functools import lru_cache
+from pathlib import Path
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    APP_ENV: str = "development"
+    ALLOWED_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
+    ARTIFACTS_DIR: str = "../artifacts"
+    ENABLE_DOCS: bool = True
+    RATE_LIMIT_PREDICT: str = "30/minute"
+
+    @property
+    def allowed_origins_list(self) -> list[str]:
+        return [o.strip() for o in self.ALLOWED_ORIGINS.split(",") if o.strip()]
+
+    @property
+    def artifacts_path(self) -> Path:
+        base = Path(__file__).resolve().parents[2]
+        return (base / self.ARTIFACTS_DIR).resolve()
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

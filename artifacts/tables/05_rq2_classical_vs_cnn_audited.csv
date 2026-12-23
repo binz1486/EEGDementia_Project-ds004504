@@ -1,0 +1,4 @@
+Model,Strict_Subj_Acc,Strict_Subj_BalAcc,Strict_Subj_MacroF1
+"SVM (RBF) — 47 EEG Features (NB04, Zero-Peek)",0.624,0.589,0.581
+PyTorch 1D CNN — Fixed Ep 12 (Zero-Peek),0.613,0.603,0.594
+PyTorch 1D CNN — Best Va-F1 Ep (Optimistic Ref.),0.693,0.686,0.678
