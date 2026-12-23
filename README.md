@@ -94,14 +94,14 @@ We integrate three paradigms: (1) **unsupervised and symbolic data mining** (Kru
 ## 🧪 Experimental Pipeline
 
 ```mermaid
-flowchart LR
-    A["<b>NB01</b><br/>Audit &amp; Clean<br/>13,160 epochs @ 128 Hz"] --> B["<b>NB02</b><br/>EDA &amp; Topomaps<br/>PSD · t-SNE · KW tests"]
-    B --> C["<b>NB03</b><br/>Data Mining<br/>K-Means · Ward · Apriori"]
-    B --> D["<b>NB04</b><br/>Classical ML Audit<br/>Leaky vs. Strict CV"]
-    A --> E["<b>NB05</b><br/>PyTorch 1D CNN<br/>Zero-Peek (Fixed Ep 12)"]
-    D --> F["<b>NB06</b><br/>Explain &amp; Ground<br/>Perm · Saliency · PubMed"]
+graph LR
+    A["NB01 - Audit and Clean"] --> B["NB02 - EDA and Topomaps"]
+    A --> E["NB05 - 1D CNN Zero-Peek"]
+    B --> C["NB03 - Clustering and Apriori"]
+    B --> D["NB04 - Classical ML Audit"]
+    D --> F["NB06 - Explain and PubMed"]
     E --> F
-    C --> G["<b>FastAPI + React</b><br/>Interactive Dashboard<br/>&amp; 3D Brain Explorer"]
+    C --> G["FastAPI and React Dashboard"]
     F --> G
 ```
 
@@ -224,32 +224,27 @@ $$\Delta_{\text{leak}} = \left(\text{Macro-F1}_{\text{leaky}} - \text{Macro-F1}_
 ## 🏗️ System Architecture
 
 ```mermaid
-flowchart TB
-    subgraph Client["Frontend · React + Vite + Tailwind CSS v4 (port 5173)"]
-        UI1["Overview + 3D Cortical Brain<br/>(Three.js · GLTFLoader · Draco)"]
-        UI2["Data Explorer &amp; Symbolic Rules<br/>(Searchable Cohort · Apriori)"]
-        UI3["Leakage Benchmark &amp; Explainability<br/>(Recharts · Curated Figures)"]
-        UI4["Live Patient Sandbox<br/>(47 Features · Dual Model Compare)"]
+graph TD
+    subgraph Frontend
+        UI["React, Vite, Tailwind CSS, Three.js"]
     end
 
-    subgraph API["Backend · FastAPI (Python 3.11 · port 8000)"]
-        SEC["Security Layer<br/>CORS · Security Headers · slowapi (30/min)<br/>Allow-lists · Pydantic Bounds"]
-        CHK["Startup Integrity Gate<br/>SHA-256 Checksum Check"]
-        RT["/api/v1 Endpoints<br/>health · summary · subjects<br/>tables · figures · predict"]
+    subgraph Backend
+        API["FastAPI API and Security Layer"]
+        CHK["SHA-256 Integrity Check"]
     end
 
-    subgraph Store["Curated Artifacts (artifacts/)"]
-        M["models/<br/>best_classical_3class.joblib<br/>feature_cols.json · checksums.json"]
-        D["data/<br/>dashboard_summary.json<br/>features_person_region.csv"]
-        T["tables/ (14 CSVs) &amp; figures/ (13 PNGs)"]
+    subgraph Artifacts
+        MOD["Models - joblib and JSON"]
+        DATA["Data - CSV and JSON"]
+        OUT["14 Tables and 13 Figures"]
     end
 
-    Client <-->|"JSON / PNG over HTTP"| SEC
-    SEC --> RT
-    CHK --> M
-    RT --> M
-    RT --> D
-    RT --> T
+    UI --> API
+    API --> MOD
+    API --> DATA
+    API --> OUT
+    CHK --> MOD
 ```
 
 ### Interactive Dashboard Routes
