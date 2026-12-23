@@ -112,7 +112,7 @@ export default function LiveSandbox() {
       {error && <ErrorBanner title="Sandbox Error" message={error} />}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+        <section className="rounded-xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05),0_4px_12px_-6px_rgba(15,23,42,0.07)] space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label className="text-sm font-semibold text-slate-800">Select Subject</label>
             <select
@@ -174,7 +174,7 @@ export default function LiveSandbox() {
           </button>
         </section>
 
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="rounded-xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05),0_4px_12px_-6px_rgba(15,23,42,0.07)]">
           <h2 className="text-base font-semibold text-slate-900">Prediction Output</h2>
           {!result ? (
             <p className="mt-4 text-sm text-slate-500">

@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   Bar,
   BarChart,
@@ -72,7 +72,7 @@ export default function LeakageBenchmark() {
           </p>
         </div>
 
-        <div className="inline-flex rounded-lg border border-slate-200 bg-white p-1 shadow-sm">
+        <div className="inline-flex rounded-lg border border-line bg-surface-muted p-1 shadow-sm">
           {MODES.map((m) => (
             <button
               key={m.id}
@@ -92,7 +92,7 @@ export default function LeakageBenchmark() {
 
       {!loading && !error && chartData.length > 0 && (
         <>
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05),0_4px_12px_-6px_rgba(15,23,42,0.07)]">
             <h2 className="text-sm font-semibold text-slate-900">3-Class Macro-F1 Comparison (NB04)</h2>
             <p className="mt-1 text-xs text-slate-500">
               Fetched live from FastAPI <code>/api/v1/tables/leakage_audit_3class</code>.
@@ -137,11 +137,11 @@ export default function LeakageBenchmark() {
             </div>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05),0_4px_12px_-6px_rgba(15,23,42,0.07)]">
             <h2 className="text-base font-semibold text-slate-900">Detailed Leakage Audit Metrics</h2>
             <div className="mt-4 overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-200 bg-slate-50 uppercase text-slate-500">
+                <thead className="border-b border-line bg-surface-muted uppercase text-slate-600">
                   <tr>
                     <th className="px-3 py-2 font-semibold">Model</th>
                     <th className="px-3 py-2 text-right font-semibold text-ad">Leaky Ep F1</th>

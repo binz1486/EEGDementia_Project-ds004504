@@ -1,8 +1,8 @@
-﻿import { AlertTriangle, Loader2 } from 'lucide-react'
+import { AlertTriangle, Loader2 } from 'lucide-react'
 
 export function LoadingState({ label = 'Loading research data...' }) {
   return (
-    <div className="flex items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white p-10 text-slate-600">
+    <div className="flex items-center justify-center gap-3 rounded-xl border border-line bg-surface p-10 text-slate-600">
       <Loader2 className="h-5 w-5 animate-spin text-teal-600" />
       <span className="text-sm font-medium">{label}</span>
     </div>
