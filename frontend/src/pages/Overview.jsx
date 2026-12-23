@@ -3,6 +3,7 @@ import { api } from '../api/client'
 import Brain3DViewer from '../components/Brain3DViewer'
 import MetricCard from '../components/MetricCard'
 import { ErrorBanner, LoadingState } from '../components/StateViews'
+import { ArrowUpRight, Building2 } from 'lucide-react'
 
 const PIPELINE = [
   { step: 'NB01', title: 'Audit & Clean', desc: '13,160 clean 5s epochs @ 128 Hz' },
@@ -127,6 +128,113 @@ export default function Overview() {
           )}
         </div>
       </section>
+      <section className="rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(15,23,42,0.05),0_4px_12px_-6px_rgba(15,23,42,0.07)]">
+     <div className="border-b border-line px-5 py-3">
+       <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+         Author &amp; Institutional Attribution
+       </p>
+     </div>
+
+     <div className="grid gap-6 p-5 md:grid-cols-3">
+       {/* Author & Affiliation */}
+       <div className="space-y-1.5">
+         <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
+           Principal Author
+         </p>
+         <p className="text-base font-semibold tracking-tight text-slate-900">Binyameen</p>
+         <p className="text-xs text-slate-600">B.S. Computer Science (Undergraduate Research)</p>
+         <p className="flex items-start gap-1.5 pt-1 text-xs text-slate-600">
+           <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+           <span>
+             Department of Computer Science, University of Narowal
+             <br />
+             Narowal, Punjab, Pakistan
+           </span>
+         </p>
+       </div>
+
+       {/* Academic & Code Identifiers */}
+       <div className="space-y-2">
+         <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
+           Academic &amp; Code Profiles
+         </p>
+         <ul className="space-y-1.5 text-xs">
+           <li>
+             <a
+               href="https://orcid.org/0009-0009-6395-063X"
+               target="_blank"
+               rel="noreferrer"
+               className="inline-flex items-center gap-1 font-medium text-slate-700 transition hover:text-cn"
+             >
+               <span className="text-slate-400">ORCID:</span>
+               <span className="font-mono">0009-0009-6395-063X</span>
+               <ArrowUpRight className="h-3 w-3 text-slate-400" />
+             </a>
+           </li>
+           <li>
+             <a
+               href="https://github.com/binz1486"
+               target="_blank"
+               rel="noreferrer"
+               className="inline-flex items-center gap-1 font-medium text-slate-700 transition hover:text-cn"
+             >
+               <span className="text-slate-400">GitHub:</span>
+               <span className="font-mono">github.com/binz1486</span>
+               <ArrowUpRight className="h-3 w-3 text-slate-400" />
+             </a>
+           </li>
+           <li>
+             <a
+               href="https://www.linkedin.com/in/binz1486"
+               target="_blank"
+               rel="noreferrer"
+               className="inline-flex items-center gap-1 font-medium text-slate-700 transition hover:text-cn"
+             >
+               <span className="text-slate-400">LinkedIn:</span>
+               <span className="font-mono">in/binz1486</span>
+               <ArrowUpRight className="h-3 w-3 text-slate-400" />
+             </a>
+           </li>
+         </ul>
+       </div>
+
+       {/* Dataset & Third-Party Asset Credits */}
+       <div className="space-y-2">
+         <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
+           Data &amp; Asset Acknowledgments
+         </p>
+         <p className="text-xs leading-relaxed text-slate-600">
+           EEG cohort:{' '}
+           <a
+             href="https://doi.org/10.18112/openneuro.ds004504.v1.0.9"
+             target="_blank"
+             rel="noreferrer"
+             className="font-medium text-slate-800 underline decoration-slate-300 underline-offset-2 hover:text-cn"
+           >
+             OpenNeuro ds004504
+           </a>{' '}
+           (Miltiadous et al., 2023; CC0-1.0).
+         </p>
+         <p className="text-xs leading-relaxed text-slate-600">
+           3D anatomical mesh: Z-Anatomy &amp; BodyParts3D (DBCLS), via{' '}
+           <a
+             href="https://github.com/itayinbarr/brainproject"
+             target="_blank"
+             rel="noreferrer"
+             className="font-medium text-slate-800 underline decoration-slate-300 underline-offset-2 hover:text-cn"
+           >
+             brainproject
+           </a>{' '}
+           (CC BY-SA 4.0).
+         </p>
+       </div>
+     </div>
+
+     <div className="flex flex-col gap-1 border-t border-line bg-surface-muted px-5 py-2.5 text-[11px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+       <span>© 2026 Binyameen · OpenNeuro ds004504 Research Prototype</span>
+       <span>Non-clinical academic demonstration · Zero-Peek Subject CV</span>
+     </div>
+   </section>
     </div>
   )
 }
