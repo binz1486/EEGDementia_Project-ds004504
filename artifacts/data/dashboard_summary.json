@@ -104,6 +104,19 @@
   },
   "rq2_leakage_audit_3class": [
     {
+      "Model": "XGBoost",
+      "Leaky_Epoch_Acc": 0.6559,
+      "Leaky_Epoch_MacroF1": 0.6451,
+      "Strict_Epoch_Acc": 0.5295,
+      "Strict_Epoch_MacroF1": 0.5107,
+      "Strict_Epoch_MacroF1_std": 0.0354,
+      "Leakage_Gap_F1_pp": 13.4461,
+      "Strict_Subj_Acc": 0.6471,
+      "Strict_Subj_BalAcc": 0.6329,
+      "Strict_Subj_MacroF1": 0.6267,
+      "Strict_Subj_MacroF1_std": 0.0507
+    },
+    {
       "Model": "SVM (RBF)",
       "Leaky_Epoch_Acc": 0.669,
       "Leaky_Epoch_MacroF1": 0.6596,
@@ -130,17 +143,17 @@
       "Strict_Subj_MacroF1_std": 0.0433
     },
     {
-      "Model": "Grad Boosting",
-      "Leaky_Epoch_Acc": 0.7245,
-      "Leaky_Epoch_MacroF1": 0.7146,
-      "Strict_Epoch_Acc": 0.5215,
-      "Strict_Epoch_MacroF1": 0.4935,
-      "Strict_Epoch_MacroF1_std": 0.05,
-      "Leakage_Gap_F1_pp": 22.1095,
-      "Strict_Subj_Acc": 0.6131,
-      "Strict_Subj_BalAcc": 0.5824,
-      "Strict_Subj_MacroF1": 0.5537,
-      "Strict_Subj_MacroF1_std": 0.0429
+      "Model": "LogReg (L2)",
+      "Leaky_Epoch_Acc": 0.6225,
+      "Leaky_Epoch_MacroF1": 0.6068,
+      "Strict_Epoch_Acc": 0.5077,
+      "Strict_Epoch_MacroF1": 0.487,
+      "Strict_Epoch_MacroF1_std": 0.0147,
+      "Leakage_Gap_F1_pp": 11.9792,
+      "Strict_Subj_Acc": 0.5791,
+      "Strict_Subj_BalAcc": 0.5722,
+      "Strict_Subj_MacroF1": 0.5567,
+      "Strict_Subj_MacroF1_std": 0.039
     },
     {
       "Model": "KNN (k=11)",
@@ -154,19 +167,6 @@
       "Strict_Subj_BalAcc": 0.5675,
       "Strict_Subj_MacroF1": 0.5447,
       "Strict_Subj_MacroF1_std": 0.0755
-    },
-    {
-      "Model": "LogReg (L2)",
-      "Leaky_Epoch_Acc": 0.6224,
-      "Leaky_Epoch_MacroF1": 0.6067,
-      "Strict_Epoch_Acc": 0.5073,
-      "Strict_Epoch_MacroF1": 0.4867,
-      "Strict_Epoch_MacroF1_std": 0.0149,
-      "Leakage_Gap_F1_pp": 12.0074,
-      "Strict_Subj_Acc": 0.5673,
-      "Strict_Subj_BalAcc": 0.5556,
-      "Strict_Subj_MacroF1": 0.5432,
-      "Strict_Subj_MacroF1_std": 0.0431
     },
     {
       "Model": "Dummy",
@@ -184,17 +184,17 @@
   ],
   "rq2_leakage_audit_ad_vs_cn": [
     {
-      "Model": "Grad Boosting",
-      "Leaky_Epoch_Acc": 0.8426,
-      "Leaky_Epoch_MacroF1": 0.8411,
-      "Strict_Epoch_Acc": 0.7364,
-      "Strict_Epoch_MacroF1": 0.7294,
-      "Strict_Epoch_MacroF1_std": 0.0456,
-      "Leakage_Gap_F1_pp": 11.1647,
-      "Strict_Subj_Acc": 0.8462,
-      "Strict_Subj_BalAcc": 0.8443,
-      "Strict_Subj_MacroF1": 0.8423,
-      "Strict_Subj_MacroF1_std": 0.0835
+      "Model": "XGBoost",
+      "Leaky_Epoch_Acc": 0.8123,
+      "Leaky_Epoch_MacroF1": 0.8107,
+      "Strict_Epoch_Acc": 0.737,
+      "Strict_Epoch_MacroF1": 0.7293,
+      "Strict_Epoch_MacroF1_std": 0.0595,
+      "Leakage_Gap_F1_pp": 8.1403,
+      "Strict_Subj_Acc": 0.8308,
+      "Strict_Subj_BalAcc": 0.8276,
+      "Strict_Subj_MacroF1": 0.8267,
+      "Strict_Subj_MacroF1_std": 0.1225
     },
     {
       "Model": "LogReg (L2)",
@@ -203,7 +203,7 @@
       "Strict_Epoch_Acc": 0.7361,
       "Strict_Epoch_MacroF1": 0.7273,
       "Strict_Epoch_MacroF1_std": 0.0522,
-      "Leakage_Gap_F1_pp": 6.8917,
+      "Leakage_Gap_F1_pp": 6.891,
       "Strict_Subj_Acc": 0.8154,
       "Strict_Subj_BalAcc": 0.8076,
       "Strict_Subj_MacroF1": 0.8079,
@@ -263,18 +263,18 @@
     }
   ],
   "rq2_zero_peek_5fold": {
-    "svm_rbf": {
-      "Model": "SVM (RBF)",
-      "Leaky_Epoch_Acc": 0.669,
-      "Leaky_Epoch_MacroF1": 0.6596,
-      "Strict_Epoch_Acc": 0.5287,
-      "Strict_Epoch_MacroF1": 0.4814,
-      "Strict_Epoch_MacroF1_std": 0.0252,
-      "Leakage_Gap_F1_pp": 17.8191,
-      "Strict_Subj_Acc": 0.6242,
-      "Strict_Subj_BalAcc": 0.5887,
-      "Strict_Subj_MacroF1": 0.5811,
-      "Strict_Subj_MacroF1_std": 0.0602
+    "xgboost": {
+      "Model": "XGBoost",
+      "Leaky_Epoch_Acc": 0.6559,
+      "Leaky_Epoch_MacroF1": 0.6451,
+      "Strict_Epoch_Acc": 0.5295,
+      "Strict_Epoch_MacroF1": 0.5107,
+      "Strict_Epoch_MacroF1_std": 0.0354,
+      "Leakage_Gap_F1_pp": 13.4461,
+      "Strict_Subj_Acc": 0.6471,
+      "Strict_Subj_BalAcc": 0.6329,
+      "Strict_Subj_MacroF1": 0.6267,
+      "Strict_Subj_MacroF1_std": 0.0507
     },
     "cnn_fixed_ep12": {
       "ep_acc_mean": 0.5589,
@@ -287,14 +287,14 @@
   },
   "rq2_pooled_88_scorecard": [
     {
-      "Model": "SVM (RBF) \u2014 47 EEG Features (NB04)",
+      "Model": "XGBoost \u2014 47 EEG Features (NB04)",
       "Subjects": 88,
-      "Acc": 0.625,
-      "BalAcc": 0.5898,
-      "MacroF1": 0.5811,
-      "Recall_CN": 0.7586,
-      "Recall_FTD": 0.2609,
-      "Recall_AD": 0.75
+      "Acc": 0.6477,
+      "BalAcc": 0.6338,
+      "MacroF1": 0.6319,
+      "Recall_CN": 0.8276,
+      "Recall_FTD": 0.4348,
+      "Recall_AD": 0.6389
     },
     {
       "Model": "PyTorch 1D CNN \u2014 Fixed Ep 12 (NB05 Zero-Peek)",
@@ -307,114 +307,114 @@
       "Recall_AD": 0.5833
     },
     {
-      "Model": "50/50 Blend \u2014 SVM + Zero-Peek 1D CNN (Untuned)",
+      "Model": "50/50 Blend \u2014 XGBoost + Zero-Peek 1D CNN (Untuned)",
       "Subjects": 88,
-      "Acc": 0.6023,
-      "BalAcc": 0.581,
-      "MacroF1": 0.5717,
+      "Acc": 0.6136,
+      "BalAcc": 0.5955,
+      "MacroF1": 0.5866,
       "Recall_CN": 0.8276,
-      "Recall_FTD": 0.3043,
+      "Recall_FTD": 0.3478,
       "Recall_AD": 0.6111
     }
   ],
   "rq2_model_agreement": {
-    "agreement_rate": 0.6477,
-    "both_right": 42,
-    "svm_only": 13,
-    "cnn_only": 12,
-    "both_wrong": 21
+    "agreement_rate": 0.6932,
+    "both_right": 45,
+    "xgb_only": 12,
+    "cnn_only": 9,
+    "both_wrong": 22
   },
   "rq3_explainability": {
-    "top15_svm_features": [
+    "top15_xgb_features": [
       {
-        "feature": "occipital_hjorth_mob",
-        "mean_f1_drop": 0.0254,
-        "std_f1_drop": 0.03258,
-        "rank_svm": 1
+        "feature": "temporal_gamma",
+        "mean_f1_drop": 0.03124,
+        "std_f1_drop": 0.01402,
+        "rank_xgb": 1
       },
       {
         "feature": "temporal_beta",
-        "mean_f1_drop": 0.02078,
-        "std_f1_drop": 0.02875,
-        "rank_svm": 2
+        "mean_f1_drop": 0.02675,
+        "std_f1_drop": 0.01481,
+        "rank_xgb": 2
+      },
+      {
+        "feature": "frontal_gamma",
+        "mean_f1_drop": 0.02156,
+        "std_f1_drop": 0.02897,
+        "rank_xgb": 3
       },
       {
         "feature": "occipital_beta",
-        "mean_f1_drop": 0.01744,
-        "std_f1_drop": 0.02605,
-        "rank_svm": 3
-      },
-      {
-        "feature": "temporal_theta",
-        "mean_f1_drop": 0.01732,
-        "std_f1_drop": 0.01326,
-        "rank_svm": 4
-      },
-      {
-        "feature": "frontal_beta",
-        "mean_f1_drop": 0.01228,
-        "std_f1_drop": 0.01815,
-        "rank_svm": 5
-      },
-      {
-        "feature": "temporal_theta_alpha",
-        "mean_f1_drop": 0.00998,
-        "std_f1_drop": 0.01535,
-        "rank_svm": 6
-      },
-      {
-        "feature": "occipital_spec_ent",
-        "mean_f1_drop": 0.00983,
-        "std_f1_drop": 0.0082,
-        "rank_svm": 7
+        "mean_f1_drop": 0.01873,
+        "std_f1_drop": 0.01905,
+        "rank_xgb": 4
       },
       {
         "feature": "occipital_theta_alpha",
-        "mean_f1_drop": 0.00922,
-        "std_f1_drop": 0.01978,
-        "rank_svm": 8
+        "mean_f1_drop": 0.01641,
+        "std_f1_drop": 0.00716,
+        "rank_xgb": 5
       },
       {
-        "feature": "central_theta",
-        "mean_f1_drop": 0.00915,
-        "std_f1_drop": 0.01856,
-        "rank_svm": 9
-      },
-      {
-        "feature": "frontal_theta_alpha",
-        "mean_f1_drop": 0.00915,
-        "std_f1_drop": 0.01026,
-        "rank_svm": 10
-      },
-      {
-        "feature": "frontal_hjorth_mob",
-        "mean_f1_drop": 0.00907,
-        "std_f1_drop": 0.01459,
-        "rank_svm": 11
+        "feature": "occipital_gamma",
+        "mean_f1_drop": 0.0118,
+        "std_f1_drop": 0.02261,
+        "rank_xgb": 6
       },
       {
         "feature": "fp_alpha_diff",
-        "mean_f1_drop": 0.00834,
-        "std_f1_drop": 0.00731,
-        "rank_svm": 12
+        "mean_f1_drop": 0.01154,
+        "std_f1_drop": 0.01326,
+        "rank_xgb": 7
       },
       {
-        "feature": "temporal_alpha",
+        "feature": "fp_theta_diff",
+        "mean_f1_drop": 0.00991,
+        "std_f1_drop": 0.00772,
+        "rank_xgb": 8
+      },
+      {
+        "feature": "occipital_hjorth_mob",
         "mean_f1_drop": 0.00807,
-        "std_f1_drop": 0.01714,
-        "rank_svm": 13
+        "std_f1_drop": 0.01125,
+        "rank_xgb": 9
+      },
+      {
+        "feature": "temporal_theta_alpha",
+        "mean_f1_drop": 0.00446,
+        "std_f1_drop": 0.01918,
+        "rank_xgb": 10
+      },
+      {
+        "feature": "central_gamma",
+        "mean_f1_drop": 0.00435,
+        "std_f1_drop": 0.00417,
+        "rank_xgb": 11
+      },
+      {
+        "feature": "frontal_hjorth_mob",
+        "mean_f1_drop": 0.00409,
+        "std_f1_drop": 0.00769,
+        "rank_xgb": 12
+      },
+      {
+        "feature": "temporal_theta",
+        "mean_f1_drop": 0.00287,
+        "std_f1_drop": 0.00448,
+        "rank_xgb": 13
       },
       {
         "feature": "frontal_theta",
-        "mean_f1_drop": 0.00716,
-        "std_f1_drop": 0.00705,
-        "rank_svm": 14
+        "mean_f1_drop": 0.00279,
+        "std_f1_drop": 0.00359,
+        "rank_xgb": 14
       },
       {
-        "feature": "occipital_alpha",
-        "mean_f1_drop": 0.00707,
-        "std_f1_drop": 0.00606,
-        "rank_svm": 15
+        "feature": "occipital_delta_alpha",
+        "mean_f1_drop": 0.00266,
+        "std_f1_drop": 0.00281,
+        "rank_xgb": 15
       }
     ],
     "cnn_region_saliency": [
@@ -616,75 +616,75 @@
     "top_tfidf": [
       {
         "term": "mci",
-        "mean_tfidf": 0.055744271005272746
+        "mean_tfidf": 0.05567643780929837
       },
       {
         "term": "cognitive",
-        "mean_tfidf": 0.048234926147544065
+        "mean_tfidf": 0.04821647599993847
       },
       {
         "term": "alpha",
-        "mean_tfidf": 0.04735493976490047
+        "mean_tfidf": 0.04719440783155229
       },
       {
         "term": "qeeg",
-        "mean_tfidf": 0.04645964570204686
+        "mean_tfidf": 0.04647047488321618
       },
       {
         "term": "power",
-        "mean_tfidf": 0.04406606722943605
+        "mean_tfidf": 0.04455169166414423
       },
       {
         "term": "connectivity",
-        "mean_tfidf": 0.03348521564968966
+        "mean_tfidf": 0.03350536251391091
       },
       {
         "term": "theta",
-        "mean_tfidf": 0.033084672228573066
+        "mean_tfidf": 0.033303117976818
       },
       {
         "term": "brain",
-        "mean_tfidf": 0.030955874866783813
+        "mean_tfidf": 0.030850169604850625
       },
       {
         "term": "impairment",
-        "mean_tfidf": 0.028677458505079457
+        "mean_tfidf": 0.02866707129401036
       },
       {
         "term": "frequency",
-        "mean_tfidf": 0.02867538524551124
+        "mean_tfidf": 0.028597436822651975
       },
       {
         "term": "cortical",
-        "mean_tfidf": 0.027625288765797323
+        "mean_tfidf": 0.027636883065239003
       },
       {
         "term": "mild",
-        "mean_tfidf": 0.027333942874263776
+        "mean_tfidf": 0.027330639176695645
       },
       {
         "term": "cognitive impairment",
-        "mean_tfidf": 0.02604274627761093
+        "mean_tfidf": 0.026030048923715566
       },
       {
         "term": "spectral",
-        "mean_tfidf": 0.025796437506294137
+        "mean_tfidf": 0.025819789198341596
       },
       {
         "term": "quantitative",
-        "mean_tfidf": 0.02578280624666745
+        "mean_tfidf": 0.025792119898257294
       }
     ],
     "biomarker_mentions": [
       {
         "term": "alpha",
-        "doc_count": 117,
-        "pct_papers": 58.79396984924623
+        "doc_count": 118,
+        "pct_papers": 59.2964824120603
       },
       {
         "term": "theta",
-        "doc_count": 103,
-        "pct_papers": 51.75879396984924
+        "doc_count": 104,
+        "pct_papers": 52.26130653266332
       },
       {
         "term": "delta",
@@ -702,12 +702,12 @@
         "pct_papers": 34.17085427135678
       },
       {
-        "term": "connectivity",
+        "term": "temporal",
         "doc_count": 53,
         "pct_papers": 26.633165829145728
       },
       {
-        "term": "temporal",
+        "term": "connectivity",
         "doc_count": 52,
         "pct_papers": 26.13065326633166
       },
@@ -763,8 +763,8 @@
       },
       {
         "term": "machine learning",
-        "doc_count": 16,
-        "pct_papers": 8.040201005025125
+        "doc_count": 17,
+        "pct_papers": 8.542713567839195
       },
       {
         "term": "entropy",

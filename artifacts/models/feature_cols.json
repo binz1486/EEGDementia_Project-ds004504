@@ -1,6 +1,6 @@
 {
   "task": "3-class",
-  "model_name": "SVM (RBF)",
+  "model_name": "XGBoost",
   "labels": [
     "CN",
     "FTD",

@@ -1,6 +1,5 @@
 # EEG-Dementia_Project-ds004504
 
-
 # EEG-Dementia Research Pipeline & Interactive Dashboard (OpenNeuro ds004504)
 
 > **Research & Educational Prototype — Not for Clinical Diagnosis.**
@@ -174,7 +173,7 @@ pytest -v
 Start the API server:
 
 ```powershell
-uvicorn app.main:app --reload --port 8000
+python -m uvicorn app.main:app --reload --port 8000
 ```
 
 Verify at `http://127.0.0.1:8000/api/v1/health` and inspect Swagger docs at `http://127.0.0.1:8000/docs` (development mode only).
