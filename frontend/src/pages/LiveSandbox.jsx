@@ -169,7 +169,7 @@ export default function LiveSandbox() {
             disabled={predicting}
             className="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60"
           >
-            {predicting ? 'Running Inference...' : 'Run SVM Prediction'}
+            {predicting ? 'Running Inference...' : 'Run XGBoost Prediction'}
           </button>
         </section>
 
@@ -177,7 +177,7 @@ export default function LiveSandbox() {
           <h2 className="text-base font-semibold text-slate-900">Prediction Output</h2>
           {!result ? (
             <p className="mt-4 text-sm text-slate-500">
-              Click <strong>Run SVM Prediction</strong> to query FastAPI with the 47 EEG features.
+              Click <strong>Run XGBoost Prediction</strong> to query FastAPI with the 47 EEG features.
             </p>
           ) : (
             <div className="mt-4 space-y-5">

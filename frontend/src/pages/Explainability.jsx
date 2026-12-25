@@ -101,7 +101,7 @@ export default function Explainability() {
       </section>
 
       <TableBlock title="1D CNN Region Saliency" tableKey="cnn_region_saliency" />
-      <TableBlock title="Top 15 SVM Permutation Importances" tableKey="svm_permutation_importance" limit={15} />
+      <TableBlock title="Top 15 XGBoost Permutation Importances" tableKey="svm_permutation_importance" limit={15} />
       <TableBlock title="PubMed TF-IDF Top 20 Terms" tableKey="pubmed_tfidf_top20" limit={20} />
     </div>
   )

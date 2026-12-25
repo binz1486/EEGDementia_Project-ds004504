@@ -23,8 +23,7 @@ ALLOWED_TABLES: dict[str, str] = {
     "pubmed_biomarker_mentions": "06_pubmed_biomarker_mentions.csv",
     "pubmed_tfidf_top20": "06_pubmed_tfidf_top20.csv",
     "subject_predictions": "06_subject_predictions_all_models.csv",
-    "svm_permutation_importance": "06_svm_permutation_importance.csv",
-}
+    "svm_permutation_importance": "06_xgb_permutation_importance.csv",}
 
 ALLOWED_FIGURES: dict[str, str] = {
     "group_psd": "02_group_psd_all_subjects.png",
@@ -38,9 +37,9 @@ ALLOWED_FIGURES: dict[str, str] = {
     "cnn_learning_curves": "05_cnn_learning_curves.png",
     "cnn_saliency": "06_cnn_saliency_channels_regions.png",
     "pubmed_tfidf": "06_pubmed_tfidf_biomarkers.png",
-    "svm_perm_importance": "06_svm_permutation_importance.png",
-    "zero_peek_confusion": "06_zero_peek_confusion_matrices.png",
-}
+    "xgb_perm_importance": "06_xgb_permutation_importance.png",
+    "svm_perm_importance": "06_xgb_permutation_importance.png",
+    }
 
 
 def sha256_file(path: Path) -> str:
